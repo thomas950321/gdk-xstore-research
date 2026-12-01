@@ -1,0 +1,447 @@
+#include <windows.h>
+#include <tlhelp32.h>
+#include <stdio.h>
+#include <string.h>
+extern IMAGE_DOS_HEADER __ImageBase;
+void* orig_CloseDriver = NULL;
+void* orig_DefDriverProc = NULL;
+void* orig_DriverCallback = NULL;
+void* orig_DrvGetModuleHandle = NULL;
+void* orig_GetDriverModuleHandle = NULL;
+void* orig_OpenDriver = NULL;
+void* orig_PlaySound = NULL;
+void* orig_PlaySoundA = NULL;
+void* orig_PlaySoundW = NULL;
+void* orig_SendDriverMessage = NULL;
+void* orig_WOWAppExit = NULL;
+void* orig_auxGetDevCapsA = NULL;
+void* orig_auxGetDevCapsW = NULL;
+void* orig_auxGetNumDevs = NULL;
+void* orig_auxGetVolume = NULL;
+void* orig_auxOutMessage = NULL;
+void* orig_auxSetVolume = NULL;
+void* orig_joyConfigChanged = NULL;
+void* orig_joyGetDevCapsA = NULL;
+void* orig_joyGetDevCapsW = NULL;
+void* orig_joyGetNumDevs = NULL;
+void* orig_joyGetPos = NULL;
+void* orig_joyGetPosEx = NULL;
+void* orig_joyGetThreshold = NULL;
+void* orig_joyReleaseCapture = NULL;
+void* orig_joySetCapture = NULL;
+void* orig_joySetThreshold = NULL;
+void* orig_mciDriverNotify = NULL;
+void* orig_mciDriverYield = NULL;
+void* orig_mciExecute = NULL;
+void* orig_mciFreeCommandResource = NULL;
+void* orig_mciGetCreatorTask = NULL;
+void* orig_mciGetDeviceIDA = NULL;
+void* orig_mciGetDeviceIDFromElementIDA = NULL;
+void* orig_mciGetDeviceIDFromElementIDW = NULL;
+void* orig_mciGetDeviceIDW = NULL;
+void* orig_mciGetDriverData = NULL;
+void* orig_mciGetErrorStringA = NULL;
+void* orig_mciGetErrorStringW = NULL;
+void* orig_mciGetYieldProc = NULL;
+void* orig_mciLoadCommandResource = NULL;
+void* orig_mciSendCommandA = NULL;
+void* orig_mciSendCommandW = NULL;
+void* orig_mciSendStringA = NULL;
+void* orig_mciSendStringW = NULL;
+void* orig_mciSetDriverData = NULL;
+void* orig_mciSetYieldProc = NULL;
+void* orig_midiConnect = NULL;
+void* orig_midiDisconnect = NULL;
+void* orig_midiInAddBuffer = NULL;
+void* orig_midiInClose = NULL;
+void* orig_midiInGetDevCapsA = NULL;
+void* orig_midiInGetDevCapsW = NULL;
+void* orig_midiInGetErrorTextA = NULL;
+void* orig_midiInGetErrorTextW = NULL;
+void* orig_midiInGetID = NULL;
+void* orig_midiInGetNumDevs = NULL;
+void* orig_midiInMessage = NULL;
+void* orig_midiInOpen = NULL;
+void* orig_midiInPrepareHeader = NULL;
+void* orig_midiInReset = NULL;
+void* orig_midiInStart = NULL;
+void* orig_midiInStop = NULL;
+void* orig_midiInUnprepareHeader = NULL;
+void* orig_midiOutCacheDrumPatches = NULL;
+void* orig_midiOutCachePatches = NULL;
+void* orig_midiOutClose = NULL;
+void* orig_midiOutGetDevCapsA = NULL;
+void* orig_midiOutGetDevCapsW = NULL;
+void* orig_midiOutGetErrorTextA = NULL;
+void* orig_midiOutGetErrorTextW = NULL;
+void* orig_midiOutGetID = NULL;
+void* orig_midiOutGetNumDevs = NULL;
+void* orig_midiOutGetVolume = NULL;
+void* orig_midiOutLongMsg = NULL;
+void* orig_midiOutMessage = NULL;
+void* orig_midiOutOpen = NULL;
+void* orig_midiOutPrepareHeader = NULL;
+void* orig_midiOutReset = NULL;
+void* orig_midiOutSetVolume = NULL;
+void* orig_midiOutShortMsg = NULL;
+void* orig_midiOutUnprepareHeader = NULL;
+void* orig_midiStreamClose = NULL;
+void* orig_midiStreamOpen = NULL;
+void* orig_midiStreamOut = NULL;
+void* orig_midiStreamPause = NULL;
+void* orig_midiStreamPosition = NULL;
+void* orig_midiStreamProperty = NULL;
+void* orig_midiStreamRestart = NULL;
+void* orig_midiStreamStop = NULL;
+void* orig_mixerClose = NULL;
+void* orig_mixerGetControlDetailsA = NULL;
+void* orig_mixerGetControlDetailsW = NULL;
+void* orig_mixerGetDevCapsA = NULL;
+void* orig_mixerGetDevCapsW = NULL;
+void* orig_mixerGetID = NULL;
+void* orig_mixerGetLineControlsA = NULL;
+void* orig_mixerGetLineControlsW = NULL;
+void* orig_mixerGetLineInfoA = NULL;
+void* orig_mixerGetLineInfoW = NULL;
+void* orig_mixerGetNumDevs = NULL;
+void* orig_mixerMessage = NULL;
+void* orig_mixerOpen = NULL;
+void* orig_mixerSetControlDetails = NULL;
+void* orig_mmDrvInstall = NULL;
+void* orig_mmGetCurrentTask = NULL;
+void* orig_mmTaskBlock = NULL;
+void* orig_mmTaskCreate = NULL;
+void* orig_mmTaskSignal = NULL;
+void* orig_mmTaskYield = NULL;
+void* orig_mmioAdvance = NULL;
+void* orig_mmioAscend = NULL;
+void* orig_mmioClose = NULL;
+void* orig_mmioCreateChunk = NULL;
+void* orig_mmioDescend = NULL;
+void* orig_mmioFlush = NULL;
+void* orig_mmioGetInfo = NULL;
+void* orig_mmioInstallIOProcA = NULL;
+void* orig_mmioInstallIOProcW = NULL;
+void* orig_mmioOpenA = NULL;
+void* orig_mmioOpenW = NULL;
+void* orig_mmioRead = NULL;
+void* orig_mmioRenameA = NULL;
+void* orig_mmioRenameW = NULL;
+void* orig_mmioSeek = NULL;
+void* orig_mmioSendMessage = NULL;
+void* orig_mmioSetBuffer = NULL;
+void* orig_mmioSetInfo = NULL;
+void* orig_mmioStringToFOURCCA = NULL;
+void* orig_mmioStringToFOURCCW = NULL;
+void* orig_mmioWrite = NULL;
+void* orig_mmsystemGetVersion = NULL;
+void* orig_sndPlaySoundA = NULL;
+void* orig_sndPlaySoundW = NULL;
+void* orig_timeBeginPeriod = NULL;
+void* orig_timeEndPeriod = NULL;
+void* orig_timeGetDevCaps = NULL;
+void* orig_timeGetSystemTime = NULL;
+void* orig_timeGetTime = NULL;
+void* orig_timeKillEvent = NULL;
+void* orig_timeSetEvent = NULL;
+void* orig_waveInAddBuffer = NULL;
+void* orig_waveInClose = NULL;
+void* orig_waveInGetDevCapsA = NULL;
+void* orig_waveInGetDevCapsW = NULL;
+void* orig_waveInGetErrorTextA = NULL;
+void* orig_waveInGetErrorTextW = NULL;
+void* orig_waveInGetID = NULL;
+void* orig_waveInGetNumDevs = NULL;
+void* orig_waveInGetPosition = NULL;
+void* orig_waveInMessage = NULL;
+void* orig_waveInOpen = NULL;
+void* orig_waveInPrepareHeader = NULL;
+void* orig_waveInReset = NULL;
+void* orig_waveInStart = NULL;
+void* orig_waveInStop = NULL;
+void* orig_waveInUnprepareHeader = NULL;
+void* orig_waveOutBreakLoop = NULL;
+void* orig_waveOutClose = NULL;
+void* orig_waveOutGetDevCapsA = NULL;
+void* orig_waveOutGetDevCapsW = NULL;
+void* orig_waveOutGetErrorTextA = NULL;
+void* orig_waveOutGetErrorTextW = NULL;
+void* orig_waveOutGetID = NULL;
+void* orig_waveOutGetNumDevs = NULL;
+void* orig_waveOutGetPitch = NULL;
+void* orig_waveOutGetPlaybackRate = NULL;
+void* orig_waveOutGetPosition = NULL;
+void* orig_waveOutGetVolume = NULL;
+void* orig_waveOutMessage = NULL;
+void* orig_waveOutOpen = NULL;
+void* orig_waveOutPause = NULL;
+void* orig_waveOutPrepareHeader = NULL;
+void* orig_waveOutReset = NULL;
+void* orig_waveOutRestart = NULL;
+void* orig_waveOutSetPitch = NULL;
+void* orig_waveOutSetPlaybackRate = NULL;
+void* orig_waveOutSetVolume = NULL;
+void* orig_waveOutUnprepareHeader = NULL;
+void* orig_waveOutWrite = NULL;
+static HMODULE g_hOrigWinmm = NULL;
+static volatile LONG g_initialized = 0;
+
+static void MbuLoadListAndOnlineFix(void) {
+    if (InterlockedExchange(&g_initialized, 1) == 1) return;
+    char dir[MAX_PATH];
+    GetModuleFileNameA((HMODULE)&__ImageBase, dir, MAX_PATH);
+    char* p = strrchr(dir, '\\\\'); if (p) *p = 0;
+    char logpath[MAX_PATH];
+    snprintf(logpath, MAX_PATH, "%s\\\\winmm.debug.log", dir);
+    char listPath[MAX_PATH];
+    snprintf(listPath, MAX_PATH, "%s\\\\dlllist.txt", dir);
+    FILE* f = fopen(listPath, "r");
+    if (f) {
+        char line[256];
+        while (fgets(line, sizeof(line), f)) {
+            char* s = line;
+            // skip UTF-8 BOM if present
+            if ((unsigned char)s[0]==0xEF && (unsigned char)s[1]==0xBB && (unsigned char)s[2]==0xBF) s += 3;
+            while (*s==' '||*s=='\\t'||*s=='\\r'||*s=='\\n') s++;
+            if (!*s) continue;
+            char* e = s+strlen(s)-1; while (e>s && (*e=='\\r'||*e=='\\n'||*e==' '||*e=='\\t')) *e--=0;
+            char dllPath[MAX_PATH]; snprintf(dllPath, MAX_PATH, "%s\\\\%s", dir, s);
+            HMODULE h = LoadLibraryW? NULL : NULL;
+            (void)h;
+            /* convert to wide */
+            wchar_t wpath[MAX_PATH]; MultiByteToWideChar(CP_UTF8,0,dllPath,-1,wpath,MAX_PATH);
+            // debug
+            {
+                FILE* lf = fopen(logpath, "a");
+                if (lf) { fprintf(lf, "trying LoadLibraryW: %s\n", dllPath); fflush(lf); fclose(lf); }
+            }
+            HMODULE hm = LoadLibraryW(wpath);
+            {
+                FILE* lf = fopen(logpath, "a");
+                if (lf) { fprintf(lf, "LoadLibraryW result: %p (err=%lu)\n", (void*)hm, GetLastError()); fflush(lf); fclose(lf); }
+            }
+            if (hm) {
+                typedef void (*OnlineFixFn)(void);
+                OnlineFixFn fn = (OnlineFixFn)GetProcAddress(hm, "OnlineFix");
+                {
+                    FILE* lf = fopen(logpath, "a");
+                    if (lf) { fprintf(lf, "GetProcAddress OnlineFix: %p\n", (void*)fn); fflush(lf); fclose(lf); }
+                }
+                if (fn) fn();
+                {
+                    FILE* lf = fopen(logpath, "a");
+                    if (lf) { fprintf(lf, "OnlineFix() returned\n"); fflush(lf); fclose(lf); }
+                }
+            }
+        }
+        fclose(f);
+    }
+}
+
+BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID reserved) {
+    if (reason == DLL_PROCESS_ATTACH) {
+        DisableThreadLibraryCalls(hModule);
+        // Debug: confirm winmm proxy loaded.
+        char logpath[MAX_PATH]; GetModuleFileNameA(hModule, logpath, MAX_PATH);
+        char* lp = strrchr(logpath, '\\'); if (lp) *lp = 0;
+        strcat(logpath, "\\winmm.debug.log");
+        FILE* lf = fopen(logpath, "a");
+        if (lf) { fprintf(lf, "winmm DllMain attached\n"); fflush(lf); fclose(lf); }
+        char sysdir[MAX_PATH]; GetSystemDirectoryA(sysdir, MAX_PATH);
+        strcat(sysdir, "\\\\winmm.dll");
+        g_hOrigWinmm = LoadLibraryA(sysdir);
+        if (g_hOrigWinmm) {
+            orig_CloseDriver = (void*)GetProcAddress(g_hOrigWinmm, "CloseDriver");
+            orig_DefDriverProc = (void*)GetProcAddress(g_hOrigWinmm, "DefDriverProc");
+            orig_DriverCallback = (void*)GetProcAddress(g_hOrigWinmm, "DriverCallback");
+            orig_DrvGetModuleHandle = (void*)GetProcAddress(g_hOrigWinmm, "DrvGetModuleHandle");
+            orig_GetDriverModuleHandle = (void*)GetProcAddress(g_hOrigWinmm, "GetDriverModuleHandle");
+            orig_OpenDriver = (void*)GetProcAddress(g_hOrigWinmm, "OpenDriver");
+            orig_PlaySound = (void*)GetProcAddress(g_hOrigWinmm, "PlaySound");
+            orig_PlaySoundA = (void*)GetProcAddress(g_hOrigWinmm, "PlaySoundA");
+            orig_PlaySoundW = (void*)GetProcAddress(g_hOrigWinmm, "PlaySoundW");
+            orig_SendDriverMessage = (void*)GetProcAddress(g_hOrigWinmm, "SendDriverMessage");
+            orig_WOWAppExit = (void*)GetProcAddress(g_hOrigWinmm, "WOWAppExit");
+            orig_auxGetDevCapsA = (void*)GetProcAddress(g_hOrigWinmm, "auxGetDevCapsA");
+            orig_auxGetDevCapsW = (void*)GetProcAddress(g_hOrigWinmm, "auxGetDevCapsW");
+            orig_auxGetNumDevs = (void*)GetProcAddress(g_hOrigWinmm, "auxGetNumDevs");
+            orig_auxGetVolume = (void*)GetProcAddress(g_hOrigWinmm, "auxGetVolume");
+            orig_auxOutMessage = (void*)GetProcAddress(g_hOrigWinmm, "auxOutMessage");
+            orig_auxSetVolume = (void*)GetProcAddress(g_hOrigWinmm, "auxSetVolume");
+            orig_joyConfigChanged = (void*)GetProcAddress(g_hOrigWinmm, "joyConfigChanged");
+            orig_joyGetDevCapsA = (void*)GetProcAddress(g_hOrigWinmm, "joyGetDevCapsA");
+            orig_joyGetDevCapsW = (void*)GetProcAddress(g_hOrigWinmm, "joyGetDevCapsW");
+            orig_joyGetNumDevs = (void*)GetProcAddress(g_hOrigWinmm, "joyGetNumDevs");
+            orig_joyGetPos = (void*)GetProcAddress(g_hOrigWinmm, "joyGetPos");
+            orig_joyGetPosEx = (void*)GetProcAddress(g_hOrigWinmm, "joyGetPosEx");
+            orig_joyGetThreshold = (void*)GetProcAddress(g_hOrigWinmm, "joyGetThreshold");
+            orig_joyReleaseCapture = (void*)GetProcAddress(g_hOrigWinmm, "joyReleaseCapture");
+            orig_joySetCapture = (void*)GetProcAddress(g_hOrigWinmm, "joySetCapture");
+            orig_joySetThreshold = (void*)GetProcAddress(g_hOrigWinmm, "joySetThreshold");
+            orig_mciDriverNotify = (void*)GetProcAddress(g_hOrigWinmm, "mciDriverNotify");
+            orig_mciDriverYield = (void*)GetProcAddress(g_hOrigWinmm, "mciDriverYield");
+            orig_mciExecute = (void*)GetProcAddress(g_hOrigWinmm, "mciExecute");
+            orig_mciFreeCommandResource = (void*)GetProcAddress(g_hOrigWinmm, "mciFreeCommandResource");
+            orig_mciGetCreatorTask = (void*)GetProcAddress(g_hOrigWinmm, "mciGetCreatorTask");
+            orig_mciGetDeviceIDA = (void*)GetProcAddress(g_hOrigWinmm, "mciGetDeviceIDA");
+            orig_mciGetDeviceIDFromElementIDA = (void*)GetProcAddress(g_hOrigWinmm, "mciGetDeviceIDFromElementIDA");
+            orig_mciGetDeviceIDFromElementIDW = (void*)GetProcAddress(g_hOrigWinmm, "mciGetDeviceIDFromElementIDW");
+            orig_mciGetDeviceIDW = (void*)GetProcAddress(g_hOrigWinmm, "mciGetDeviceIDW");
+            orig_mciGetDriverData = (void*)GetProcAddress(g_hOrigWinmm, "mciGetDriverData");
+            orig_mciGetErrorStringA = (void*)GetProcAddress(g_hOrigWinmm, "mciGetErrorStringA");
+            orig_mciGetErrorStringW = (void*)GetProcAddress(g_hOrigWinmm, "mciGetErrorStringW");
+            orig_mciGetYieldProc = (void*)GetProcAddress(g_hOrigWinmm, "mciGetYieldProc");
+            orig_mciLoadCommandResource = (void*)GetProcAddress(g_hOrigWinmm, "mciLoadCommandResource");
+            orig_mciSendCommandA = (void*)GetProcAddress(g_hOrigWinmm, "mciSendCommandA");
+            orig_mciSendCommandW = (void*)GetProcAddress(g_hOrigWinmm, "mciSendCommandW");
+            orig_mciSendStringA = (void*)GetProcAddress(g_hOrigWinmm, "mciSendStringA");
+            orig_mciSendStringW = (void*)GetProcAddress(g_hOrigWinmm, "mciSendStringW");
+            orig_mciSetDriverData = (void*)GetProcAddress(g_hOrigWinmm, "mciSetDriverData");
+            orig_mciSetYieldProc = (void*)GetProcAddress(g_hOrigWinmm, "mciSetYieldProc");
+            orig_midiConnect = (void*)GetProcAddress(g_hOrigWinmm, "midiConnect");
+            orig_midiDisconnect = (void*)GetProcAddress(g_hOrigWinmm, "midiDisconnect");
+            orig_midiInAddBuffer = (void*)GetProcAddress(g_hOrigWinmm, "midiInAddBuffer");
+            orig_midiInClose = (void*)GetProcAddress(g_hOrigWinmm, "midiInClose");
+            orig_midiInGetDevCapsA = (void*)GetProcAddress(g_hOrigWinmm, "midiInGetDevCapsA");
+            orig_midiInGetDevCapsW = (void*)GetProcAddress(g_hOrigWinmm, "midiInGetDevCapsW");
+            orig_midiInGetErrorTextA = (void*)GetProcAddress(g_hOrigWinmm, "midiInGetErrorTextA");
+            orig_midiInGetErrorTextW = (void*)GetProcAddress(g_hOrigWinmm, "midiInGetErrorTextW");
+            orig_midiInGetID = (void*)GetProcAddress(g_hOrigWinmm, "midiInGetID");
+            orig_midiInGetNumDevs = (void*)GetProcAddress(g_hOrigWinmm, "midiInGetNumDevs");
+            orig_midiInMessage = (void*)GetProcAddress(g_hOrigWinmm, "midiInMessage");
+            orig_midiInOpen = (void*)GetProcAddress(g_hOrigWinmm, "midiInOpen");
+            orig_midiInPrepareHeader = (void*)GetProcAddress(g_hOrigWinmm, "midiInPrepareHeader");
+            orig_midiInReset = (void*)GetProcAddress(g_hOrigWinmm, "midiInReset");
+            orig_midiInStart = (void*)GetProcAddress(g_hOrigWinmm, "midiInStart");
+            orig_midiInStop = (void*)GetProcAddress(g_hOrigWinmm, "midiInStop");
+            orig_midiInUnprepareHeader = (void*)GetProcAddress(g_hOrigWinmm, "midiInUnprepareHeader");
+            orig_midiOutCacheDrumPatches = (void*)GetProcAddress(g_hOrigWinmm, "midiOutCacheDrumPatches");
+            orig_midiOutCachePatches = (void*)GetProcAddress(g_hOrigWinmm, "midiOutCachePatches");
+            orig_midiOutClose = (void*)GetProcAddress(g_hOrigWinmm, "midiOutClose");
+            orig_midiOutGetDevCapsA = (void*)GetProcAddress(g_hOrigWinmm, "midiOutGetDevCapsA");
+            orig_midiOutGetDevCapsW = (void*)GetProcAddress(g_hOrigWinmm, "midiOutGetDevCapsW");
+            orig_midiOutGetErrorTextA = (void*)GetProcAddress(g_hOrigWinmm, "midiOutGetErrorTextA");
+            orig_midiOutGetErrorTextW = (void*)GetProcAddress(g_hOrigWinmm, "midiOutGetErrorTextW");
+            orig_midiOutGetID = (void*)GetProcAddress(g_hOrigWinmm, "midiOutGetID");
+            orig_midiOutGetNumDevs = (void*)GetProcAddress(g_hOrigWinmm, "midiOutGetNumDevs");
+            orig_midiOutGetVolume = (void*)GetProcAddress(g_hOrigWinmm, "midiOutGetVolume");
+            orig_midiOutLongMsg = (void*)GetProcAddress(g_hOrigWinmm, "midiOutLongMsg");
+            orig_midiOutMessage = (void*)GetProcAddress(g_hOrigWinmm, "midiOutMessage");
+            orig_midiOutOpen = (void*)GetProcAddress(g_hOrigWinmm, "midiOutOpen");
+            orig_midiOutPrepareHeader = (void*)GetProcAddress(g_hOrigWinmm, "midiOutPrepareHeader");
+            orig_midiOutReset = (void*)GetProcAddress(g_hOrigWinmm, "midiOutReset");
+            orig_midiOutSetVolume = (void*)GetProcAddress(g_hOrigWinmm, "midiOutSetVolume");
+            orig_midiOutShortMsg = (void*)GetProcAddress(g_hOrigWinmm, "midiOutShortMsg");
+            orig_midiOutUnprepareHeader = (void*)GetProcAddress(g_hOrigWinmm, "midiOutUnprepareHeader");
+            orig_midiStreamClose = (void*)GetProcAddress(g_hOrigWinmm, "midiStreamClose");
+            orig_midiStreamOpen = (void*)GetProcAddress(g_hOrigWinmm, "midiStreamOpen");
+            orig_midiStreamOut = (void*)GetProcAddress(g_hOrigWinmm, "midiStreamOut");
+            orig_midiStreamPause = (void*)GetProcAddress(g_hOrigWinmm, "midiStreamPause");
+            orig_midiStreamPosition = (void*)GetProcAddress(g_hOrigWinmm, "midiStreamPosition");
+            orig_midiStreamProperty = (void*)GetProcAddress(g_hOrigWinmm, "midiStreamProperty");
+            orig_midiStreamRestart = (void*)GetProcAddress(g_hOrigWinmm, "midiStreamRestart");
+            orig_midiStreamStop = (void*)GetProcAddress(g_hOrigWinmm, "midiStreamStop");
+            orig_mixerClose = (void*)GetProcAddress(g_hOrigWinmm, "mixerClose");
+            orig_mixerGetControlDetailsA = (void*)GetProcAddress(g_hOrigWinmm, "mixerGetControlDetailsA");
+            orig_mixerGetControlDetailsW = (void*)GetProcAddress(g_hOrigWinmm, "mixerGetControlDetailsW");
+            orig_mixerGetDevCapsA = (void*)GetProcAddress(g_hOrigWinmm, "mixerGetDevCapsA");
+            orig_mixerGetDevCapsW = (void*)GetProcAddress(g_hOrigWinmm, "mixerGetDevCapsW");
+            orig_mixerGetID = (void*)GetProcAddress(g_hOrigWinmm, "mixerGetID");
+            orig_mixerGetLineControlsA = (void*)GetProcAddress(g_hOrigWinmm, "mixerGetLineControlsA");
+            orig_mixerGetLineControlsW = (void*)GetProcAddress(g_hOrigWinmm, "mixerGetLineControlsW");
+            orig_mixerGetLineInfoA = (void*)GetProcAddress(g_hOrigWinmm, "mixerGetLineInfoA");
+            orig_mixerGetLineInfoW = (void*)GetProcAddress(g_hOrigWinmm, "mixerGetLineInfoW");
+            orig_mixerGetNumDevs = (void*)GetProcAddress(g_hOrigWinmm, "mixerGetNumDevs");
+            orig_mixerMessage = (void*)GetProcAddress(g_hOrigWinmm, "mixerMessage");
+            orig_mixerOpen = (void*)GetProcAddress(g_hOrigWinmm, "mixerOpen");
+            orig_mixerSetControlDetails = (void*)GetProcAddress(g_hOrigWinmm, "mixerSetControlDetails");
+            orig_mmDrvInstall = (void*)GetProcAddress(g_hOrigWinmm, "mmDrvInstall");
+            orig_mmGetCurrentTask = (void*)GetProcAddress(g_hOrigWinmm, "mmGetCurrentTask");
+            orig_mmTaskBlock = (void*)GetProcAddress(g_hOrigWinmm, "mmTaskBlock");
+            orig_mmTaskCreate = (void*)GetProcAddress(g_hOrigWinmm, "mmTaskCreate");
+            orig_mmTaskSignal = (void*)GetProcAddress(g_hOrigWinmm, "mmTaskSignal");
+            orig_mmTaskYield = (void*)GetProcAddress(g_hOrigWinmm, "mmTaskYield");
+            orig_mmioAdvance = (void*)GetProcAddress(g_hOrigWinmm, "mmioAdvance");
+            orig_mmioAscend = (void*)GetProcAddress(g_hOrigWinmm, "mmioAscend");
+            orig_mmioClose = (void*)GetProcAddress(g_hOrigWinmm, "mmioClose");
+            orig_mmioCreateChunk = (void*)GetProcAddress(g_hOrigWinmm, "mmioCreateChunk");
+            orig_mmioDescend = (void*)GetProcAddress(g_hOrigWinmm, "mmioDescend");
+            orig_mmioFlush = (void*)GetProcAddress(g_hOrigWinmm, "mmioFlush");
+            orig_mmioGetInfo = (void*)GetProcAddress(g_hOrigWinmm, "mmioGetInfo");
+            orig_mmioInstallIOProcA = (void*)GetProcAddress(g_hOrigWinmm, "mmioInstallIOProcA");
+            orig_mmioInstallIOProcW = (void*)GetProcAddress(g_hOrigWinmm, "mmioInstallIOProcW");
+            orig_mmioOpenA = (void*)GetProcAddress(g_hOrigWinmm, "mmioOpenA");
+            orig_mmioOpenW = (void*)GetProcAddress(g_hOrigWinmm, "mmioOpenW");
+            orig_mmioRead = (void*)GetProcAddress(g_hOrigWinmm, "mmioRead");
+            orig_mmioRenameA = (void*)GetProcAddress(g_hOrigWinmm, "mmioRenameA");
+            orig_mmioRenameW = (void*)GetProcAddress(g_hOrigWinmm, "mmioRenameW");
+            orig_mmioSeek = (void*)GetProcAddress(g_hOrigWinmm, "mmioSeek");
+            orig_mmioSendMessage = (void*)GetProcAddress(g_hOrigWinmm, "mmioSendMessage");
+            orig_mmioSetBuffer = (void*)GetProcAddress(g_hOrigWinmm, "mmioSetBuffer");
+            orig_mmioSetInfo = (void*)GetProcAddress(g_hOrigWinmm, "mmioSetInfo");
+            orig_mmioStringToFOURCCA = (void*)GetProcAddress(g_hOrigWinmm, "mmioStringToFOURCCA");
+            orig_mmioStringToFOURCCW = (void*)GetProcAddress(g_hOrigWinmm, "mmioStringToFOURCCW");
+            orig_mmioWrite = (void*)GetProcAddress(g_hOrigWinmm, "mmioWrite");
+            orig_mmsystemGetVersion = (void*)GetProcAddress(g_hOrigWinmm, "mmsystemGetVersion");
+            orig_sndPlaySoundA = (void*)GetProcAddress(g_hOrigWinmm, "sndPlaySoundA");
+            orig_sndPlaySoundW = (void*)GetProcAddress(g_hOrigWinmm, "sndPlaySoundW");
+            orig_timeBeginPeriod = (void*)GetProcAddress(g_hOrigWinmm, "timeBeginPeriod");
+            orig_timeEndPeriod = (void*)GetProcAddress(g_hOrigWinmm, "timeEndPeriod");
+            orig_timeGetDevCaps = (void*)GetProcAddress(g_hOrigWinmm, "timeGetDevCaps");
+            orig_timeGetSystemTime = (void*)GetProcAddress(g_hOrigWinmm, "timeGetSystemTime");
+            orig_timeGetTime = (void*)GetProcAddress(g_hOrigWinmm, "timeGetTime");
+            orig_timeKillEvent = (void*)GetProcAddress(g_hOrigWinmm, "timeKillEvent");
+            orig_timeSetEvent = (void*)GetProcAddress(g_hOrigWinmm, "timeSetEvent");
+            orig_waveInAddBuffer = (void*)GetProcAddress(g_hOrigWinmm, "waveInAddBuffer");
+            orig_waveInClose = (void*)GetProcAddress(g_hOrigWinmm, "waveInClose");
+            orig_waveInGetDevCapsA = (void*)GetProcAddress(g_hOrigWinmm, "waveInGetDevCapsA");
+            orig_waveInGetDevCapsW = (void*)GetProcAddress(g_hOrigWinmm, "waveInGetDevCapsW");
+            orig_waveInGetErrorTextA = (void*)GetProcAddress(g_hOrigWinmm, "waveInGetErrorTextA");
+            orig_waveInGetErrorTextW = (void*)GetProcAddress(g_hOrigWinmm, "waveInGetErrorTextW");
+            orig_waveInGetID = (void*)GetProcAddress(g_hOrigWinmm, "waveInGetID");
+            orig_waveInGetNumDevs = (void*)GetProcAddress(g_hOrigWinmm, "waveInGetNumDevs");
+            orig_waveInGetPosition = (void*)GetProcAddress(g_hOrigWinmm, "waveInGetPosition");
+            orig_waveInMessage = (void*)GetProcAddress(g_hOrigWinmm, "waveInMessage");
+            orig_waveInOpen = (void*)GetProcAddress(g_hOrigWinmm, "waveInOpen");
+            orig_waveInPrepareHeader = (void*)GetProcAddress(g_hOrigWinmm, "waveInPrepareHeader");
+            orig_waveInReset = (void*)GetProcAddress(g_hOrigWinmm, "waveInReset");
+            orig_waveInStart = (void*)GetProcAddress(g_hOrigWinmm, "waveInStart");
+            orig_waveInStop = (void*)GetProcAddress(g_hOrigWinmm, "waveInStop");
+            orig_waveInUnprepareHeader = (void*)GetProcAddress(g_hOrigWinmm, "waveInUnprepareHeader");
+            orig_waveOutBreakLoop = (void*)GetProcAddress(g_hOrigWinmm, "waveOutBreakLoop");
+            orig_waveOutClose = (void*)GetProcAddress(g_hOrigWinmm, "waveOutClose");
+            orig_waveOutGetDevCapsA = (void*)GetProcAddress(g_hOrigWinmm, "waveOutGetDevCapsA");
+            orig_waveOutGetDevCapsW = (void*)GetProcAddress(g_hOrigWinmm, "waveOutGetDevCapsW");
+            orig_waveOutGetErrorTextA = (void*)GetProcAddress(g_hOrigWinmm, "waveOutGetErrorTextA");
+            orig_waveOutGetErrorTextW = (void*)GetProcAddress(g_hOrigWinmm, "waveOutGetErrorTextW");
+            orig_waveOutGetID = (void*)GetProcAddress(g_hOrigWinmm, "waveOutGetID");
+            orig_waveOutGetNumDevs = (void*)GetProcAddress(g_hOrigWinmm, "waveOutGetNumDevs");
+            orig_waveOutGetPitch = (void*)GetProcAddress(g_hOrigWinmm, "waveOutGetPitch");
+            orig_waveOutGetPlaybackRate = (void*)GetProcAddress(g_hOrigWinmm, "waveOutGetPlaybackRate");
+            orig_waveOutGetPosition = (void*)GetProcAddress(g_hOrigWinmm, "waveOutGetPosition");
+            orig_waveOutGetVolume = (void*)GetProcAddress(g_hOrigWinmm, "waveOutGetVolume");
+            orig_waveOutMessage = (void*)GetProcAddress(g_hOrigWinmm, "waveOutMessage");
+            orig_waveOutOpen = (void*)GetProcAddress(g_hOrigWinmm, "waveOutOpen");
+            orig_waveOutPause = (void*)GetProcAddress(g_hOrigWinmm, "waveOutPause");
+            orig_waveOutPrepareHeader = (void*)GetProcAddress(g_hOrigWinmm, "waveOutPrepareHeader");
+            orig_waveOutReset = (void*)GetProcAddress(g_hOrigWinmm, "waveOutReset");
+            orig_waveOutRestart = (void*)GetProcAddress(g_hOrigWinmm, "waveOutRestart");
+            orig_waveOutSetPitch = (void*)GetProcAddress(g_hOrigWinmm, "waveOutSetPitch");
+            orig_waveOutSetPlaybackRate = (void*)GetProcAddress(g_hOrigWinmm, "waveOutSetPlaybackRate");
+            orig_waveOutSetVolume = (void*)GetProcAddress(g_hOrigWinmm, "waveOutSetVolume");
+            orig_waveOutUnprepareHeader = (void*)GetProcAddress(g_hOrigWinmm, "waveOutUnprepareHeader");
+            orig_waveOutWrite = (void*)GetProcAddress(g_hOrigWinmm, "waveOutWrite");
+        }
+        /* sync: snapshot threads */
+        HANDLE snap = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);
+        if (snap != INVALID_HANDLE_VALUE) {
+            THREADENTRY32 te; te.dwSize = sizeof(te);
+            if (Thread32First(snap, &te)) { do { } while (Thread32Next(snap, &te)); }
+            CloseHandle(snap);
+        }
+        MbuLoadListAndOnlineFix();
+    }
+    return TRUE;
+}
+
+__declspec(dllexport) void OnlineFix(void) { MbuLoadListAndOnlineFix(); }

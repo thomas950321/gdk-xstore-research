@@ -1,0 +1,50 @@
+# Build output
+/build/.tmp/
+/dist/
+*.pdb
+*.obj
+*.lib
+*.exp
+*.dll
+*.exe
+
+# Local executables copied during testing
+/minecraft-unlocker-cli.exe
+/mc_unlocker.exe
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.obf
+
+# Editors and IDEs
+.vscode/
+*.code-workspace
+.idea/
+*.iml
+*.iws
+.vs/
+*.suo
+*.user
+*.swp
+*.swo
+*~
+.history/
+
+# OS files
+Thumbs.db
+desktop.ini
+Desktop.ini
+.DS_Store
+
+# Python helper caches
+__pycache__/
+*.py[cod]
+*$py.class
+env/
+venv/
+.venv/
