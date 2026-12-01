@@ -119,18 +119,18 @@ trap {
 # Configuration
 # ============================================================================
 $Script:Version = "3.3.3"
-$Script:RepoOwner = "CoelhoFZ"
+$Script:RepoOwner = ""
 $Script:RepoName = "MinecraftBedrockUnlocker"
 $Script:RepoBranch = "main"
-$Script:BaseUrl = "https://github.com/$($Script:RepoOwner)/$($Script:RepoName)/releases/latest/download"
+$Script:BaseUrl = ""
 
-$Script:RawBaseUrl = "https://raw.githubusercontent.com/$($Script:RepoOwner)/$($Script:RepoName)/main"
-$Script:OnlineFixZipUrl = "$($Script:BaseUrl)/OnlineFix.zip"
+$Script:RawBaseUrl = ""
+$Script:OnlineFixZipUrl = ""
 $Script:OnlineFixZipBytes = $null
 $Script:ResourceDir = $ResourceDir
 $Script:IsSelfContained = ($ResourceDir -and (Test-Path (Join-Path $ResourceDir "OnlineFix64.dll")))
-$Script:DiscordUrl = "https://discord.gg/byDkXzhvuZ"
-$Script:RawScriptUrl = "https://raw.githubusercontent.com/$($Script:RepoOwner)/$($Script:RepoName)/main/unlocker.ps1"
+$Script:DiscordUrl = ""
+$Script:RawScriptUrl = ""
 
 function New-CacheBustedUrl {
     param([Parameter(Mandatory=$true)][string]$Url)

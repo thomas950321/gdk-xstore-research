@@ -24,67 +24,19 @@ function Get-MbuUtf8Text {
 }
 
 function Get-MbuCoreContent {
+    $localCore = Join-Path $PSScriptRoot 'runtime\unlocker-core.ps1'
+    if (Test-Path -LiteralPath $localCore) {
+        return Get-MbuUtf8Text -Bytes ([System.IO.File]::ReadAllBytes($localCore))
+    }
+
     if ($ResourceDir) {
-        $embeddedPath = Join-Path $ResourceDir 'unlocker.ps1'
+        $embeddedPath = Join-Path (Split-Path -Parent $ResourceDir) 'runtime\unlocker-core.ps1'
         if (Test-Path -LiteralPath $embeddedPath) {
-            try {
-                $embedded = Get-Item -LiteralPath $embeddedPath -Force -ErrorAction Stop
-                if ($embedded.Length -gt 100000) {
-                    return Get-MbuUtf8Text -Bytes ([System.IO.File]::ReadAllBytes($embeddedPath))
-                }
-            } catch { }
+            return Get-MbuUtf8Text -Bytes ([System.IO.File]::ReadAllBytes($embeddedPath))
         }
     }
 
-    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-    try {
-        [Net.ServicePointManager]::SecurityProtocol =
-            [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls13
-    } catch { }
-
-    $headers = @{
-        'Cache-Control' = 'no-cache, no-store, max-age=0'
-        'Pragma'        = 'no-cache'
-        'Expires'       = '0'
-        'User-Agent'    = 'MinecraftBedrockUnlocker/compat'
-    }
-
-    $urls = @(
-        'https://raw.githubusercontent.com/CoelhoFZ/MinecraftBedrockUnlocker/main/runtime/unlocker-core.ps1',
-        'https://github.com/CoelhoFZ/MinecraftBedrockUnlocker/releases/latest/download/unlocker.ps1'
-    )
-
-    $errors = New-Object System.Collections.Generic.List[string]
-    foreach ($url in $urls) {
-        for ($attempt = 1; $attempt -le 3; $attempt++) {
-            $client = $null
-            try {
-                $client = New-Object System.Net.WebClient
-                foreach ($header in $headers.GetEnumerator()) {
-                    $client.Headers[$header.Key] = [string]$header.Value
-                }
-
-                $separator = if ($url.Contains('?')) { '&' } else { '?' }
-                $downloadUrl = '{0}{1}cb={2}' -f $url, $separator, [guid]::NewGuid().ToString('N')
-                $content = Get-MbuUtf8Text -Bytes ($client.DownloadData($downloadUrl))
-
-                if ([string]::IsNullOrWhiteSpace($content) -or
-                    $content -notmatch 'Minecraft Bedrock Unlocker' -or
-                    $content -notmatch '(?m)^\s*function\s+Start-MainLoop\b') {
-                    throw 'Downloaded content is not the expected unlocker core.'
-                }
-
-                return $content
-            } catch {
-                $errors.Add("$url attempt $attempt => $($_.Exception.Message)") | Out-Null
-                Start-Sleep -Milliseconds (250 * $attempt)
-            } finally {
-                if ($client) { $client.Dispose() }
-            }
-        }
-    }
-
-    throw "Unable to load unlocker core. $($errors -join ' | ')"
+    throw "Unable to load local unlocker core at $localCore"
 }
 
 function Set-MbuRuntimeStateCompatibility {

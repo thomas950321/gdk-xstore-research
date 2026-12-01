@@ -2,7 +2,7 @@
 
 針對 Windows 10/11 Xbox App 版 Minecraft for Windows（Bedrock 版）的開源 GDK 執行期解鎖與診斷工具套件。
 
-版本：`3.3.3` | 授權：`GPLv3` | 原始英文說明：[README.en.md](README.en.md)
+版本：`3.3.3` | 授權：`GPLv3`
 
 > 聲明：本專案僅供技術研究與學習用途。請支持正版軟體與遊戲開發者。
 
@@ -28,12 +28,12 @@ Windows 上的「Minecraft for Windows」即為 Bedrock 版（基岩版），透
 
 ## 快速開始
 
-### 方法 A：從 GitHub Releases 下載安裝
+### 方法 A：從本機或 Release 壓縮包安裝
 
 1. 確認已透過 **Xbox App** 安裝 `Minecraft for Windows`（試用版即可）。
-2. 下載最新 Release 內的 `install.bat` 或透過 PowerShell 執行安裝腳本：
+2. 下載包含編譯後 `dist\`（`winmm.dll`、`OnlineFix64.dll`、`dlllist.txt`、`OnlineFix.ini`）的完整包，於專案根目錄以系統管理員身分執行：
    ```powershell
-   irm https://github.com/CoelhoFZ/MinecraftBedrockUnlocker/raw/main/i.ps1 | iex
+   .\install.ps1
    ```
 3. 啟動 `Minecraft for Windows`，主畫面不再顯示「解除完整版遊戲鎖定」即代表生效。
 
